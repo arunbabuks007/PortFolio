@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import logo from '../../assets/Logo.png';
 import './Navbar.css';
 import AnchorLink from "react-anchor-link-smooth-scroll";
-import theme_pattern from '../../assets/stripe.png';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { FaArrowLeft } from 'react-icons/fa';
 const Navbar = () => {
   const [menu, setMenu] = useState("home");
@@ -46,7 +45,7 @@ const Navbar = () => {
                 <AnchorLink className="nav-link" offset={50} href={`#${item}`} onClick={() => setMenu(item)}>
                   {item.charAt(0).toUpperCase() + item.slice(1)}
                   {menu === item && (
-                     <motion.div
+                     <Motion.div
         initial={{ width: 0 }}
         animate={{ width: '100%' }}
         transition={{

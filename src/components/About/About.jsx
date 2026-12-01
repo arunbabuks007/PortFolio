@@ -1,80 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import ProtectedPortrait from '../ProtectedPortrait.jsx';
+import React from 'react';
 import './About.css';
 import profile_img from '../../assets/AboutImg.png';
-import AOS from 'aos'; // Import AOS
-import 'aos/dist/aos.css'; // Import AOS styles
 
 const About = () => {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    // Initialize AOS
-    AOS.init({
-      duration: 1000, // Animation duration in milliseconds
-      once: true, // Animations happen only once
-    });
-
-    // 🖼 Draw image to canvas
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-
-    img.src = profile_img;
-    img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
-    };
-
-    // 🔒 Blur overlay
-    const showBlurOverlay = () => {
-      const blurOverlay = document.createElement('div');
-      blurOverlay.style.position = 'fixed';
-      blurOverlay.style.top = 0;
-      blurOverlay.style.left = 0;
-      blurOverlay.style.width = '100vw';
-      blurOverlay.style.height = '100vh';
-      blurOverlay.style.backdropFilter = 'blur(25px)';
-      blurOverlay.style.zIndex = 9999;
-      blurOverlay.style.pointerEvents = 'none';
-      document.body.appendChild(blurOverlay);
-      setTimeout(() => {
-        document.body.removeChild(blurOverlay);
-      }, 2000);
-    };
-
-    // ⌨ Key handlers
-    const handleKeyDown = (e) => {
-      const key = e.key.toLowerCase();
-
-      if (e.key === 'F12') e.preventDefault();
-      if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j')) e.preventDefault();
-      if (e.ctrlKey && key === 'u') e.preventDefault();
-      if (e.ctrlKey && key === 's') {
-        e.preventDefault();
-        alert('Save is disabled.');
-      }
-    };
-
-    const handleKeyUp = (e) => {
-      if (e.key === 'PrintScreen') {
-        e.preventDefault();
-        showBlurOverlay();
-      }
-      if (e.metaKey || (e.metaKey && e.shiftKey && e.key.toLowerCase() === 's') || (e.key === e.ctrlKey && e.key.toLowerCase() === 'n')) {
-        showBlurOverlay();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
-    };
-  }, []);
-
   return (
     <div className='about' id='about'>
       <div className='about-title m-5' data-aos="fade-up">
@@ -83,11 +12,9 @@ const About = () => {
 
       <div className='about-section d-flex'>
         <div className='about-left' data-aos="fade-right">
-          <canvas
-            ref={canvasRef}
+          <ProtectedPortrait src={profile_img} label="Arun Babu K S"
             style={{
               width: '270px',
-              pointerEvents: 'none',
             }}
           />
         </div>

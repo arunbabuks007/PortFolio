@@ -160,3 +160,48 @@ export const skillGroups = [
     ],
   },
 ];
+
+export const experienceEntries = [
+    ...experience.map(job => ({
+      title: `${job.company} — ${job.role}`,
+      technologies: job.technologies.join(', '),
+      description: [job.period, job.summary, ...job.contributions.map(point => `• ${point}`)],
+    })),
+    {
+      title: 'Freely (Soul) & VerBI',
+      technologies: 'React, React Native, Node.js, Express, MongoDB, Socket.IO, Gemini API; earlier Spring Boot and PostgreSQL',
+      description: [
+        'Independent English-learning products for web and mobile:',
+        '• Grammar, vocabulary, speaking practice, AI conversations and synced learning progress',
+        '• Ported the VerBI API from Spring Boot to Node.js and integrated it into Freely with separate accounts and data',
+        '• Authentication, document Q&A, usage limits and deployment on Render and Netlify',
+      ],
+    },
+    {
+      title: 'EditHero (VidhAstra)',
+      technologies: 'React, TypeScript, Spring Boot, ExtendScript, CEP / UXP, Razorpay, Gemini API',
+      description: [
+        'Adobe Premiere Pro extension suite with an AI backend (in active development):',
+        '• AI transcription, captions, editing automation and an ExtendScript host bridge',
+        '• Publishing workflows, plan quotas and Razorpay integration',
+      ],
+    },
+    {
+      title: 'Chrome Extensions',
+      technologies: 'JavaScript, Chrome MV3 APIs, Canvas, IndexedDB, Node.js, Gemini API',
+      description: [
+        'Published browser products and their supporting websites:',
+        '• YouScript: YouTube transcripts, chapters, exports and AI-backed summaries, Q&A and translations',
+        '• SnapMaster: screenshot capture, canvas stitching, annotation, layers, blur and PDF export',
+        '• YouNo: granular distraction controls, presets, scheduling and local preferences',
+        '• PromptEdge: prompt creation and optimization for AI tools',
+      ],
+    },
+  ];
+
+export const biography = [
+  "I’m a Software Engineer at Daacoworks Technologies (October 2025–present), working on the Tamidas IoT & SCADA platform. My work spans Node.js APIs, React interfaces with Redux Toolkit, PostgreSQL, Redis, MQTT and WebSockets, alongside Java Spring Boot microservices and DigitalOcean Spaces integration.",
+  "Previously, I interned at Meganar Technologies (January–June 2025), building AI chat applications with React, Spring Boot, PostgreSQL and Gemini, plus a PHP/MySQL e-commerce application. I also build Freely, VerBI, EditHero and Chrome extensions, with deployment experience across Render, Netlify, Vercel, GCP and AWS EC2.",
+  "My toolkit also includes TypeScript, Express, Hibernate, MongoDB, Bootstrap, Tailwind CSS, Git, GitHub, Postman, Linux, Docker, Chrome Extension APIs, Adobe CEP/UXP, ExtendScript, Razorpay, Gemini and OpenAI APIs. I work with REST APIs, authentication, code reviews, Agile delivery and production troubleshooting. Additional exposure includes GraphQL, Kubernetes and broader AWS services.",
+  "Education: completed a master’s degree in Computer Engineering at KLN College of Engineering and a bachelor’s degree in Computer Engineering at Yadava College. Languages: Tamil (fluent) and English (intermediate)."
+];

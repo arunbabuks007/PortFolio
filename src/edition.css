@@ -1,0 +1,25 @@
+.edition-trigger, .edition-actions button {
+  border: 1px solid #9d75d9;
+  border-radius: 999px;
+  background: #271c35;
+  color: #fff;
+  padding: .75rem 1.15rem;
+  font: inherit;
+}
+.edition-trigger { display: block; margin: 1.5rem auto; min-height: 44px; }
+.edition-trigger span { color: #d2afff; margin-right: .25rem; }
+.edition-trigger:hover, .edition-actions button:hover { background: #3b2851; }
+.edition-trigger:focus-visible, .edition-actions button:focus-visible { outline: 3px solid #e2cbff; outline-offset: 3px; }
+.edition-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  border: 1px solid #805eac;
+  border-radius: 1.25rem;
+  color: #fff;
+  background: #21192a;
+  box-shadow: 0 24px 100px #0009;
+}
+.edition-dialog::backdrop { background: #130d1bcb; backdrop-filter: blur(6px); }
+.edition-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
+.edition-loading { min-height: 100vh; display: grid; place-items: center; }
