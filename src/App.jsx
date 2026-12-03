@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import Navbar from './components/NavBar/Navbar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
@@ -12,17 +12,25 @@ import AOS from 'aos'
 import 'aos/dist/aos.css'
 import './edition.css'
 
-const ModernPortfolio = lazy(() => import('./modern/ModernPortfolio'))
+// "Modern with AI" opens the 3D edition on its own page (modern.html → src/v3), so the two
+// designs never share stylesheets. The earlier modern edition is still in src/modern.
+const RETURN_KEY = 'classic-return'
 
 function App() {
-  const [modern, setModern] = useState(false)
   const dialog = useRef(null)
   const trigger = useRef(null)
-  const previousScroll = useRef(0)
-  const previousUrl = useRef(null)
-  const returning = useRef(false)
   const animationsStarted = useRef(false)
-  useCaptureDeterrents(modern)
+  useCaptureDeterrents(false)
+
+  // Coming back from the 3D edition: restore where the visitor was.
+  useEffect(() => {
+    let saved = null
+    try { saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null'); sessionStorage.removeItem(RETURN_KEY) } catch { saved = null }
+    if (saved) {
+      if (saved.hash) window.history.replaceState(window.history.state, '', saved.hash)
+      setTimeout(() => { window.scrollTo(0, saved.y || 0); trigger.current?.focus({ preventScroll: true }) }, 60)
+    }
+  }, [])
 
   useEffect(() => {
     if (animationsStarted.current) return
@@ -30,24 +38,12 @@ function App() {
     animationsStarted.current = true
   }, [])
 
-  useLayoutEffect(() => {
-    if (modern) {
-      window.scrollTo(0, 0)
-    } else if (returning.current) {
-      window.history.replaceState(window.history.state, "", previousUrl.current)
-      window.scrollTo(0, previousScroll.current)
-      trigger.current.focus({ preventScroll: true })
-      returning.current = false
-    }
-  }, [modern])
-
-  if (modern) {
-    return (
-      <Suspense fallback={<div className="edition-loading" role="status">Loading Modern with AI…</div>}>
-        <ModernPortfolio onReturn={() => { returning.current = true; setModern(false) }} />
-      </Suspense>
-    )
+  const openModern = () => {
+    try { sessionStorage.setItem(RETURN_KEY, JSON.stringify({ y: window.scrollY, hash: window.location.hash || '' })) } catch { /* ignore */ }
+    dialog.current.close()
+    window.location.href = './modern.html'
   }
+
   return (
     <>
         <Navbar/>
@@ -67,12 +63,7 @@ function App() {
           <h2 id="edition-title">Explore Modern with AI</h2>
           <p id="edition-description">See the same portfolio in a new interactive 3D experience.</p>
           <div className="edition-actions">
-            <button autoFocus type="button" onClick={() => {
-              previousScroll.current = window.scrollY
-              previousUrl.current = window.location.href
-              dialog.current.close()
-              setModern(true)
-            }}>Open Modern with AI</button>
+            <button autoFocus type="button" onClick={openModern}>Open Modern with AI</button>
             <button type="button" onClick={() => dialog.current.close()}>Stay on this version</button>
           </div>
         </dialog>
